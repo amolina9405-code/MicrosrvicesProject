@@ -1,15 +1,17 @@
-name: Build and Push Microservices to Docker Hub
+name: Dev Auto and Prod Manual Pipeline
 
 on:
   push:
     branches:
-      - main
+      - dev
+  workflow_dispatch:
 
 jobs:
-  build-and-push:
+  deploy-dev:
+    if: github.event_name == 'push'
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout code
+      - name: Checkout Dev Code
         uses: actions/checkout@v4
 
       - name: Log in to Docker Hub
@@ -18,26 +20,63 @@ jobs:
           username: ${{ secrets.ONELOGIN }}
           password: ${{ secrets.PASSWORDPROMT }}
 
-      - name: Build and push API Gateway
+      - name: Build and push API Gateway (Dev)
         uses: docker/build-push-action@v5
         with:
           context: ./APIgateway
           file: ./APIgateway/Dockerfile
           push: true
-          tags: rishpatil9370/apigateway:v1
+          tags: rishpatil9370/apigateway:dev
 
-      - name: Build and push Department Service
+      - name: Build and push Department Service (Dev)
         uses: docker/build-push-action@v5
         with:
           context: ./DepartementService
           file: ./DepartementService/Dockerfile
           push: true
-          tags: rishpatil9370/departmentservice:v1
+          tags: rishpatil9370/departmentservice:dev
 
-      - name: Build and push Demo Service
+      - name: Build and push Demo Service (Dev)
         uses: docker/build-push-action@v5
         with:
           context: ./MicroserviceDemo
           file: ./MicroserviceDemo/Dockerfile
           push: true
-          tags: rishpatil9370/demoservice:v1
+          tags: rishpatil9370/demoservice:dev
+
+  deploy-prod:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Prod Code
+        uses: actions/checkout@v4
+
+      - name: Log in to Docker Hub
+        uses: docker/login-action@v3
+        with:
+          username: ${{ secrets.ONELOGIN }}
+          password: ${{ secrets.PASSWORDPROMT }}
+
+      - name: Build and push API Gateway (Prod)
+        uses: docker/build-push-action@v5
+        with:
+          context: ./APIgateway
+          file: ./APIgateway/Dockerfile
+          push: true
+          tags: rishpatil9370/apigateway:prod
+
+      - name: Build and push Department Service (Prod)
+        uses: docker/build-push-action@v5
+        with:
+          context: ./DepartementService
+          file: ./DepartementService/Dockerfile
+          push: true
+          tags: rishpatil9370/departmentservice:prod
+
+      - name: Build and push Demo Service (Prod)
+        uses: docker/build-push-action@v5
+        with:
+          context: ./MicroserviceDemo
+          file: ./MicroserviceDemo/Dockerfile
+          push: true
+          tags: rishpatil9370/demoservice:prod
