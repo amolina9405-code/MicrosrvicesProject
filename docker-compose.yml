@@ -1,0 +1,38 @@
+services:
+  api-gateway:
+    build: ./APIGateway
+    container_name: apigateway-con
+    ports:
+      - "5021:8080"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+    networks:
+      - microservice-network
+
+  department-service:
+    build: ./DepartementService
+    container_name: department-con
+    ports:
+      - "5052:8080"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+    networks:
+      - microservice-network
+    depends_on:
+      - api-gateway
+
+  demo-service:
+    build: ./MicroserviceDemo
+    container_name: demo-con
+    ports:
+      - "5155:8080"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+    networks:
+      - microservice-network
+    depends_on:
+      - api-gateway
+
+networks:
+  microservice-network:
+    driver: bridge

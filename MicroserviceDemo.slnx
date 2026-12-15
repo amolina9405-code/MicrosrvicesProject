@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="APIgateway/APIgateway.csproj" Id="b951bdff-6974-423e-a55d-0ab7ac083f20" />
+  <Project Path="DepartementService/DepartementService.csproj" Id="eddf2210-b866-47db-946f-cfa12fd541ce" />
+  <Project Path="MicroserviceDemo/MicroserviceDemo.csproj" />
+</Solution>
