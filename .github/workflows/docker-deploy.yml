@@ -6,21 +6,20 @@ on:
       - Dev
   workflow_dispatch:
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   deploy-dev:
     if: github.event_name == 'push'
     uses: ./.github/workflows/docker-template.yml
     with:
       image-tag: "dev"
-    secrets: inherit
-   deploy-dev:
-    if: github.event_name == 'push'
-    uses: ./.github/workflows/docker-template.yml
-    with:
-      image-tag: "dev"
       deploy-env: "Dev"
     secrets: inherit
-   deploy-prod:
+
+  deploy-prod:
     if: github.event_name == 'workflow_dispatch'
     uses: ./.github/workflows/docker-template.yml
     with:
