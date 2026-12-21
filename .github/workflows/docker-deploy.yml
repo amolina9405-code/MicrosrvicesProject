@@ -3,7 +3,7 @@ name: Dev Auto and Prod Manual Pipeline
 on:
   push:
     branches:
-      - dev
+      - Dev
   workflow_dispatch:
 
 jobs:
