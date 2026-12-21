@@ -18,7 +18,7 @@ jobs:
       matrix:
         service:
           - name: apigateway
-            folder: APIGateway
+            folder: APIgateway
           - name: departmentservice
             folder: DepartementService
           - name: microservicedemo
