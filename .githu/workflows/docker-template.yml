@@ -6,10 +6,9 @@ on:
       image-tag:
         required: true
         type: string
-        deploy-env:
-       required: true
-       type: string
-        
+      deploy-env:
+        required: true
+        type: string
 
 jobs:
   build-services:
@@ -42,3 +41,5 @@ jobs:
           file: ./${{ matrix.service.folder }}/Dockerfile
           push: true
           tags: ${{ secrets.ONELOGIN }}/${{ matrix.service.name }}:${{ inputs.image-tag }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
