@@ -1,0 +1,45 @@
+name: Reusable Docker Build Template
+
+on:
+  workflow_call:
+    inputs:
+      image-tag:
+        required: true
+        type: string
+      deploy-env:
+        required: true
+        type: string
+
+jobs:
+  build-services:
+    runs-on: ubuntu-latest
+    environment: ${{ inputs.deploy-env }}
+    strategy:
+      matrix:
+        service:
+          - name: apigateway
+            folder: APIgateway
+          - name: departmentservice
+            folder: DepartementService
+          - name: microservicedemo
+            folder: MicroserviceDemo
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Log in to Docker Hub
+        uses: docker/login-action@v3
+        with:
+          username: ${{ secrets.ONELOGIN }}
+          password: ${{ secrets.PASSWORDPROMT }}
+
+      - name: Build and Push ${{ matrix.service.name }} (${{ inputs.image-tag }})
+        uses: docker/build-push-action@v5
+        with:
+          context: ./${{ matrix.service.folder }}
+          file: ./${{ matrix.service.folder }}/Dockerfile
+          push: true
+          tags: ${{ secrets.ONELOGIN }}/${{ matrix.service.name }}:${{ inputs.image-tag }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
