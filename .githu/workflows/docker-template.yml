@@ -6,10 +6,15 @@ on:
       image-tag:
         required: true
         type: string
+        deploy-env:
+       required: true
+       type: string
+        
 
 jobs:
   build-services:
     runs-on: ubuntu-latest
+    environment: ${{ inputs.deploy-env }}
     strategy:
       matrix:
         service:
