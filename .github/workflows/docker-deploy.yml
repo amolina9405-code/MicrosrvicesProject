@@ -47,6 +47,7 @@ jobs:
   deploy-prod:
     if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
+    environment: prod
     steps:
       - name: Checkout Prod Code
         uses: actions/checkout@v4
