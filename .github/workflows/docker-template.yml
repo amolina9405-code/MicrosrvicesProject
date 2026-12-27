@@ -22,7 +22,7 @@ jobs:
       matrix:
         service:
           - name: apigateway
-            folder: APIGateway
+            folder: APIgateway
             azure_app: microservices-app2
           - name: departmentservice
             folder: DepartementService
