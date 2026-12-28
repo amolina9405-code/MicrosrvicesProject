@@ -17,7 +17,6 @@ permissions:
 jobs:
   build-services:
     runs-on: ubuntu-latest
-    environment: ${{ inputs.deploy-env }}
     strategy:
       matrix:
         service:
