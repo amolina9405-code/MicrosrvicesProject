@@ -55,11 +55,13 @@ jobs:
             ${{ secrets.ONELOGIN }}/${{ matrix.service.name }}:${{ github.sha }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
+          
       - name: Debug Client id
         if: inputs.deploy-env == 'Production'
         run: echo "Using Client ID prefix: ${AZURE_CLIENT_ID:0:8}"
         env:
           AZURE_CLIENT_ID: ${{ secrets.AZURE_CLIENT_ID }}
+          
       - name: Azure Passwordless Login (OIDC)
         if: inputs.deploy-env == 'Production'
         uses: azure/login@v2
