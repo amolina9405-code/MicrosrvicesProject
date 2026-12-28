@@ -58,7 +58,7 @@ jobs:
           
       - name: Debug Client id
         if: inputs.deploy-env == 'Production'
-        run: echo "Using Client ID prefix: ${AZURE_CLIENT_ID:0:8}"
+        run: echo "Using Client ID prefix is ${AZURE_CLIENT_ID:0:8}"
         env:
           AZURE_CLIENT_ID: ${{ secrets.AZURE_CLIENT_ID }}
           
